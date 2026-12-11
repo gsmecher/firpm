@@ -59,8 +59,9 @@ before-all = "apk add eigen-dev"
 
 [tool.cibuildwheel.macos]
 # AppleClang has no OpenMP; use Homebrew's libomp (delocate vendors it).
+# Its bottles target the runner's macOS, so the deployment target must match it.
 before-all = "brew install libomp eigen"
-environment = { OpenMP_ROOT = "$(brew --prefix libomp)", MACOSX_DEPLOYMENT_TARGET = "14.0" }
+environment = { OpenMP_ROOT = "$(brew --prefix libomp)", MACOSX_DEPLOYMENT_TARGET = "15.0" }
 
 [tool.cibuildwheel.windows]
 archs = ["AMD64"]
